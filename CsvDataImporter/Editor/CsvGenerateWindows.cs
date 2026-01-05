@@ -14,9 +14,11 @@ namespace  CSvDataImporter.Editor
 
     public class CsvDataImporterWindow : EditorWindow
     {
-        public string SheetUrl      = "";
-        public string OutputFolder  = "DataSO";
-        public string SOName        = "";
+        public string SheetUrl           = "";
+        public string OutputFolder       = "DataSO";
+        public string SOName             = "";
+        public bool   IsGenerateListData = false;
+        public string ListDataName       = "";
 
         private void OnGUI()
         {
@@ -25,6 +27,11 @@ namespace  CSvDataImporter.Editor
             this.OutputFolderSelect();
             this.FillTheSheetUrl();
             this.FillTheSOName();
+            this.IsGenerateListData = EditorGUILayout.Toggle("Generate List Data", this.IsGenerateListData);
+            if (this.IsGenerateListData)
+            {
+                this.FillTheListDataName();
+            }
             this.ButtonGenerate();
             // this.ButtonRefresh();
         }
@@ -84,6 +91,14 @@ namespace  CSvDataImporter.Editor
 
             GUILayout.FlexibleSpace();
             GUILayout.EndHorizontal();
+        }
+
+        private void FillTheListDataName()
+        {
+            EditorGUILayout.BeginHorizontal();
+            EditorGUILayout.LabelField("List Data Name:", GUILayout.Width(150));
+            this.ListDataName = EditorGUILayout.TextField(this.ListDataName);
+            EditorGUILayout.EndHorizontal();
         }
     }
 }
